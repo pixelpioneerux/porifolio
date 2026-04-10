@@ -1,0 +1,332 @@
+:root {
+  --primary: #9d18ff;
+  --accent: #ffdd00;
+  --light: #ffffff;
+  --dark: #0b0014;
+  -bg-gradient: linear-gradient(135deg, #ede9ff, #f8f6ff);
+  --accent-gradient: linear-gradient(135deg, #b06be8, #ffd700);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", "Arial", sans-serif;
+}
+
+body {
+  background: var(--bg-gradient);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+header {
+  background: linear-gradient(135deg, #b06be8, #9d18ff);
+  padding: 25px;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  border-radius: 0 0 15px 15px;
+  z-index: 1000;
+  box-shadow: 0 5px 25px rgba(157, 24, 255, 0.25);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+nav ul li a {
+  color: var(--light);
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+nav ul li a:hover {
+  background: var(--accent-gradient);
+  color: var(--light);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+
+.hero {
+  height: 100vh;
+  background: 
+    linear-gradient(rgba(255, 255, 255, 0.7), rgba(240, 230, 255, 0.9)), url("img/hero-bg.jpg") center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #4a148c;
+  padding: 0 20px;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+}
+
+.hero p {
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: #5b2ca0;
+  margin-bottom: 30px;
+}
+
+.btn {
+  padding: 14px 32px;
+  background: var(--accent-gradient);
+  color: var(--light);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px rgba(176, 107, 232, 0.6);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 35px;
+  padding: 120px 60px;
+  background: linear-gradient(135deg, #f7f2ff, #fffaf8);
+}
+
+.project-card {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 20px;
+  padding: 25px;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.project-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 0 25px rgba(176, 107, 232, 0.4);
+}
+
+.project-card img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  transition: all 0.4s ease;
+  height: 350px;
+}
+
+.project-card:hover img {
+  transform: scale(1.05);
+}
+
+.skills-section {
+  padding: 100px 60px;
+  background: linear-gradient(135deg, #ede4ff, #fff0cc);
+  color: #3a006a;
+  text-align: center;
+}
+
+.skills-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.skill-item {
+  background: rgba(255, 255, 255, 0.6);
+  padding: 20px 40px;
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.skill-item:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-6px);
+  box-shadow: 0 0 20px rgba(176, 107, 232, 0.4);
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: 120px auto;
+  padding: 40px;
+  background: linear-gradient(135deg, #fdfaff, #fff8ee);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(176, 107, 232, 0.15);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 10px;
+  border: 1px solid rgba(176, 107, 232, 0.2);
+  transition: all 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 15px rgba(176, 107, 232, 0.3);
+  outline: none;
+}
+
+.btn2 {
+  padding: 14px 32px;
+  background: var(--accent-gradient);
+  border: none;
+  border-radius: 8px;
+  color: var(--light);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn2:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px rgba(176, 107, 232, 0.5);
+}
+
+footer {
+  background: linear-gradient(135deg, #c3a4ff, #b06be8);
+  padding: 60px 20px;
+  color: var(--light);
+  text-align: center;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  margin-bottom: 25px;
+}
+
+.social-links a {
+  color: var(--light);
+  font-size: 1.4rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.social-links a:hover {
+  color: #ffe76a;
+  transform: translateY(-5px);
+}
+
+@media (max-width: 768px) {
+  nav ul {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .projects-grid {
+    padding: 80px 20px;
+  }
+
+  .skills-section {
+    padding: 70px 20px;
+  }
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.search-bar input {
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 8px 12px;
+  font-size: 1rem;
+  color: #5b2ca0;
+  width: 160px;
+}
+
+.search-bar input::placeholder {
+  color: #7e57c2;
+  opacity: 0.8;
+}
+
+.search-bar button {
+  background: var(--accent-gradient);
+  border: none;
+  color: var(--light);
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.search-bar button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 221, 0, 0.5);
+}
+h3{
+	color:#31007B;
+	font-family: Gotham, "Helvetica Neue", Helvetica, Arial, "sans-serif";
+	font-size: 30px;
+	letter-spacing: 2px;
+	
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-img {
+  position: absolute;
+  top: 62%;
+  left: 50%;
+  width: 60%;
+  transform: translate(-50%, -50%);
+  opacity: 0.15;
+ 
+}
+
+.hero h1,
+.hero p,
+.hero .btn {
+  position: relative;
+  z-index: 1;
+}
+

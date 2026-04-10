@@ -1,0 +1,150 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centered Orbit Animation</title>
+	<link rel="icon" href="fabicon.png" type="image/x-icon">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #f9f7ff, #e3dcff);
+      font-family: "Poppins", sans-serif;
+      overflow: hidden;
+    }
+
+    .banner {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+     .ring {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(160, 140, 255, 0.3);
+      animation: ringPulse 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes ringPulse {
+      from {
+        opacity: 0.4;
+        transform: scale(0.98);
+      }
+      to {
+        opacity: 0.8;
+        transform: scale(1.02);
+      }
+    }
+
+     .slider {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 200px;
+      height: 250px;
+      transform-style: preserve-3d;
+      transform: translate(-50%, -50%) perspective(1000px);
+      animation: rotateOrbit 20s linear infinite;
+    }
+
+    @keyframes rotateOrbit {
+      from {
+        transform: translate(-50%, -50%) perspective(1000px) rotateY(0deg);
+      }
+      to {
+        transform: translate(-50%, -50%) perspective(1000px) rotateY(360deg);
+      }
+    }
+
+    .item {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(calc((var(--position) - 1) * (360deg / var(--quantity))))
+                 translateZ(400px);
+    }
+
+    .item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(140, 120, 255, 0.3);
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.25);
+      animation: spinSelf 8s linear infinite;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .item img:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 40px rgba(160, 130, 255, 0.6);
+    }
+
+    @keyframes spinSelf {
+      from {
+        transform: rotateY(0deg);
+      }
+      to {
+        transform: rotateY(360deg);
+      }
+    }
+
+     .content {
+      position: absolute;
+      bottom: 8%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      color: #3b2c84;
+      z-index: 2;
+    }
+
+    .content h2 {
+      font-size: 2.4em;
+      background: linear-gradient(90deg, #8f72ff, #ffb2eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.3em;
+    }
+
+    .content p {
+      font-size: 1em;
+      color: #5a4ca1;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <div class="ring"></div>
+
+    <div class="slider" style="--quantity: 4;">
+      <div class="item" style="--position: 1"><img src="psd4.jpg" alt=""></div>
+      <div class="item" style="--position: 2"><img src="psd3.jpg" alt=""></div>
+      <div class="item" style="--position: 3"><img src="psd2.jpg" alt=""></div>
+      <div class="item" style="--position: 4"><img src="ai1.jpg" alt=""></div>
+    </div>
+
+    <div class="content">
+      <h2>SAYAN PAL</h2>
+      <b>thank you for visiting</b>  
+    </div>
+  </div>
+</body>
+</html>
